@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Condução Comercial | Clínica Rozy Alencar</title>
+
+  <style>
+    :root {
+      --verde: #183c34;
+      --verde2: #245447;
+      --dourado: #c9a45c;
+      --fundo: #f7f3ec;
+      --card: #ffffff;
+      --texto: #2d2924;
+      --cinza: #6f675c;
+      --borda: #e8dfcf;
+      --erro: #8b2f2f;
+      --ok: #2f6b4f;
+      --sombra: 0 10px 28px rgba(0,0,0,.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--verde), #0f2923);
+      color: white;
+      padding: 34px 20px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      background: var(--dourado);
+      color: var(--verde);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      letter-spacing: -0.8px;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      max-width: 850px;
+      color: rgba(255,255,255,.82);
+      font-size: 16px;
+    }
+
+    .search-box {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    #searchInput {
+      flex: 1;
+      min-width: 260px;
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.12);
+      color: white;
+      padding: 14px 18px;
+      border-radius: 999px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    #searchInput::placeholder {
+      color: rgba(255,255,255,.7);
+    }
+
+    .print-btn {
+      border: none;
+      background: var(--dourado);
+      color: var(--verde);
+      padding: 14px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: white;
+      border-bottom: 1px solid var(--borda);
+      box-shadow: 0 3px 10px rgba(0,0,0,.04);
+    }
+
+    .tabs {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--borda);
+      background: white;
+      color: var(--verde);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--verde);
+      color: white;
+      border-color: var(--verde);
+    }
+
+    main {
+      padding: 28px 20px 60px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h2 {
+      color: var(--verde);
+      font-size: 28px;
+      margin: 0 0 6px;
+    }
+
+    .hint {
+      color: var(--cinza);
+      margin: 0 0 22px;
+      max-width: 850px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      grid-column: span 6;
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--sombra);
+    }
+
+    .card.full {
+      grid-column: 1 / -1;
+    }
+
+    .card.third {
+      grid-column: span 4;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #f4ead3;
+      color: #6c4c0b;
+      border: 1px solid #e6d2a4;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      color: var(--verde);
+      font-size: 19px;
+    }
+
+    .script {
+      white-space: pre-line;
+      background: #fbfaf7;
+      border: 1px solid var(--borda);
+      border-left: 4px solid var(--dourado);
+      padding: 14px;
+      border-radius: 14px;
+      margin-top: 10px;
+    }
+
+    .script.erro {
+      border-left-color: var(--erro);
+      background: #fff6f3;
+    }
+
+    .script.ok {
+      border-left-color: var(--ok);
+      background: #f3fbf6;
+    }
+
+    .copy-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .copy-btn {
+      border: none;
+      background: var(--verde);
+      color: white;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-btn.copied {
+      background: var(--ok);
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .flow span {
+      background: var(--verde);
+      color: white;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--cinza);
+      margin-top: 44px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+      h1 {
+        font-size: 27px;
+      }
+
+      .card,
+      .card.third {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">RA</div>
+        <div>
+          <strong>Clínica Rozy Alencar</strong><br>
+          <span style="color: rgba(255,255,255,.75)">Portal interno do comercial</span>
+        </div>
+      </div>
+
+      <h1>Central de Condução Comercial</h1>
+      <p class="subtitle">
+        Scripts rápidos para conduzir conversas com leads e pacientes: primeira abordagem, preço, avaliação, objeções, fechamento, follow-up, pós-venda e apoio ao fechamento da Rozy.
+      </p>
+
+      <div class="search-box">
+        <input id="searchInput" placeholder="Buscar: preço, avaliação, caro, marido, vou pensar, follow-up, pós-venda..." />
+        <button class="print-btn" onclick="window.print()">Imprimir</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="inicio">Início</button>
+      <button class="tab-btn" data-tab="primeira">Primeira conversa</button>
+      <button class="tab-btn" data-tab="dor">Dor e desejo</button>
+      <button class="tab-btn" data-tab="avaliacao">Avaliação</button>
+      <button class="tab-btn" data-tab="objecoes">Objeções</button>
+      <button class="tab-btn" data-tab="fechamento">Fechamento</button>
+      <button class="tab-btn" data-tab="followup">Follow-up</button>
+      <button class="tab-btn" data-tab="posvenda">Pós-venda</button>
+      <button class="tab-btn" data-tab="rozy">Rozy / Closer</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section id="inicio" class="section active">
+      <h2>Método central</h2>
+      <p class="hint">
+        A paciente não chega comprando procedimento. Ela chega com dúvida, incômodo, insegurança, comparação ou curiosidade.
+      </p>
+
+      <div class="grid">
+        <div class="card full">
+          <span class="tag">Fluxo ideal</span>
+          <h3>A condução correta</h3>
+          <div class="flow">
+            <span>Acolher</span>
+            <span>Entender</span>
+            <span>Identificar dor</span>
+            <span>Gerar desejo</span>
+            <span>Mostrar caminho</span>
+            <span>Conduzir para avaliação</span>
+            <span>Confirmar presença</span>
+            <span>Apoiar fechamento</span>
+            <span>Pós-venda</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Regra principal</span>
+          <h3>Não empurrar procedimento</h3>
+          <p>A equipe deve conduzir a paciente para uma decisão consciente.</p>
+          <div class="script ok">Para eu não te passar uma informação genérica, preciso entender melhor o seu caso.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Regra de ouro</span>
+          <h3>Nunca responder seco</h3>
+          <div class="script erro">Evite:
+“Só na avaliação.”
+
+Melhor:
+Para te orientar com segurança, precisamos avaliar seu caso. Assim você recebe um plano individualizado, com o investimento correto e os próximos passos bem claros.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card full">
+          <span class="tag">Frase final</span>
+          <h3>Leitura da conversa</h3>
+          <div class="script">A paciente pergunta preço, mas muitas vezes está buscando segurança.
+A paciente diz “vou pensar”, mas muitas vezes está sem clareza.
+A paciente compara com outra clínica, mas muitas vezes quer confiança.
+A paciente some, mas muitas vezes perdeu prioridade.
+
+O papel da equipe é conduzir com clareza, empatia e direção.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="primeira" class="section">
+      <h2>Primeira conversa</h2>
+      <p class="hint">Use quando o lead chega pelo WhatsApp, Instagram, indicação ou perguntando preço direto.</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Preço direto</span>
+          <h3>Quando a paciente pergunta preço direto</h3>
+          <div class="script">Oi, [nome]! Tudo bem? 😊
+Para eu te orientar da forma certa, me conta uma coisa: você já fez esse procedimento antes ou seria sua primeira vez?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+
+          <div class="script">Entendi. Esse procedimento pode variar conforme o objetivo, região, histórico e avaliação profissional.
+Por isso, o ideal é a consulta de avaliação, onde a profissional entende seu caso, indica o melhor protocolo e passa o investimento correto.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Instagram</span>
+          <h3>Quando vem do Instagram</h3>
+          <div class="script">Oi, [nome]! Tudo bem? Vi que você veio pelo Instagram 😊
+Me conta: o que chamou sua atenção no vídeo? Você busca melhorar algo específico?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Indicação</span>
+          <h3>Quando vem por indicação</h3>
+          <div class="script">Oi, [nome]! Tudo bem? Que bom ter você aqui 😊
+Quem te indicou a clínica?
+
+Me conta: o que você gostaria de cuidar ou melhorar neste momento?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dor" class="section">
+      <h2>Dor e desejo</h2>
+      <p class="hint">Use poucas perguntas, sem parecer interrogatório. O objetivo é tirar a paciente do “quanto custa?” e levar para “eu quero resolver isso”.</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Dor</span>
+          <h3>Perguntas para identificar a dor</h3>
+          <div class="script">O que mais te incomoda hoje?
+
+Há quanto tempo isso te incomoda?
+
+Você já tentou algum tratamento antes?
+
+O que você gostaria de melhorar exatamente?
+
+Isso é uma prioridade para agora ou você está pesquisando para se programar?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Desejo</span>
+          <h3>Perguntas para gerar desejo</h3>
+          <div class="script">Entendi. E se você conseguisse melhorar isso, o que mudaria para você?
+
+Qual resultado faria você sentir que valeu a pena?
+
+Hoje isso mexe mais com sua autoestima, sua segurança ou seu conforto?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avaliacao" class="section">
+      <h2>Condução para avaliação</h2>
+      <p class="hint">A avaliação deve ser apresentada como segurança, clareza e orientação individualizada.</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Modelo padrão</span>
+          <h3>Como conduzir para avaliação</h3>
+          <div class="script">Pelo que você me contou, faz sentido passar por uma avaliação.
+Nela, a profissional vai entender seu caso com calma, avaliar seu histórico, explicar quais caminhos fazem sentido e passar o investimento correto, sem achismo.
+
+Tenho horário em [dia/horário 1] ou [dia/horário 2]. Qual fica melhor para você?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Valor</span>
+          <h3>Como falar o valor da avaliação</h3>
+          <div class="script">A consulta de avaliação tem investimento de R$ 59,90.
+Nela, você recebe uma orientação individualizada, entende o melhor protocolo para o seu caso e já sai sabendo o investimento correto do tratamento.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card full">
+          <span class="tag">Objeção</span>
+          <h3>“Mas vou pagar só para saber o preço?”</h3>
+          <div class="script">Entendo sua dúvida. Na verdade, a avaliação não é só para passar preço.
+Ela serve para entender seu caso, avaliar se o procedimento é indicado, definir o protocolo correto e evitar que você invista em algo que talvez não seja o melhor caminho para você.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card full">
+          <span class="tag">Confirmação</span>
+          <h3>Confirmação de agendamento</h3>
+          <div class="script">Perfeito, [nome]. Seu horário ficou reservado para [dia] às [hora].
+A avaliação tem investimento de R$ 59,90.
+
+Para confirmar, preciso dos seus dados:
+Nome completo:
+CPF:
+Data de nascimento:
+
+Tudo certo, [nome]. Sua avaliação está confirmada.
+Qualquer dúvida, estou por aqui 😊</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="objecoes" class="section">
+      <h2>Objeções principais</h2>
+      <p class="hint">Quando aparecer uma objeção, acolha, investigue e conduza. Não discuta com a paciente.</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Preço</span>
+          <h3>“Quero só saber o valor”</h3>
+          <div class="script">Claro, [nome], você está certa em querer se programar.
+O ponto é que o valor pode mudar conforme o protocolo indicado. Para não te passar uma informação errada, o ideal é a avaliação. Assim você sai com o plano correto e o investimento exato.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Valor</span>
+          <h3>“Está caro”</h3>
+          <div class="script">Entendo. Quando você diz que ficou caro, é porque saiu do orçamento neste momento ou porque ainda não ficou claro tudo que está incluso?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+
+          <div class="script">Se for orçamento:
+
+Entendi. A clínica trabalha com opções de pagamento para facilitar, sempre respeitando sua realidade. Na avaliação, você recebe o plano e as formas de pagamento certinhas.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+
+          <div class="script">Se for falta de valor:
+
+Perfeito. Então antes de falar de condição, deixa eu te explicar melhor o que está incluso e por que esse plano é individualizado.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Decisão</span>
+          <h3>“Vou pensar”</h3>
+          <div class="script">Claro, é uma decisão importante.
+Só para eu te ajudar melhor: sua dúvida maior é sobre o investimento, o resultado, a segurança ou o melhor momento para começar?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Marido</span>
+          <h3>“Preciso falar com meu marido”</h3>
+          <div class="script">Perfeito, faz sentido conversar com ele.
+Posso te mandar um resumo com as informações principais para facilitar a conversa de vocês?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Orçamento</span>
+          <h3>“Não tenho dinheiro agora”</h3>
+          <div class="script">Entendo. O mais importante é que a decisão caiba na sua realidade.
+A avaliação pode te ajudar justamente a entender o que precisa ser feito e se programar com clareza.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Concorrência</span>
+          <h3>“Outra clínica está mais barata”</h3>
+          <div class="script">Entendo, é natural comparar.
+Só recomendo que você compare também a avaliação, o profissional responsável, a segurança, o acompanhamento e a individualização do protocolo.
+Aqui a indicação é feita de acordo com o seu caso, não de forma genérica.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Medo</span>
+          <h3>“Tenho medo”</h3>
+          <div class="script">Entendo completamente. Muitas pacientes chegam com esse receio.
+Por isso a avaliação é tão importante: você tira dúvidas, entende o procedimento e só decide quando se sentir segura.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fechamento" class="section">
+      <h2>Fechamentos para avaliação</h2>
+      <p class="hint">O fechamento deve ser direto, mas sem pressão.</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Direto</span>
+          <h3>Fechamento direto</h3>
+          <div class="script">Pelo que você me contou, faz sentido avaliarmos seu caso. Tenho horário em [opção 1] ou [opção 2]. Qual fica melhor?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Planejamento</span>
+          <h3>Fechamento por planejamento</h3>
+          <div class="script">Mesmo que você não inicie agora, a avaliação já te ajuda a saber exatamente o que precisa fazer e quanto investir. Quer que eu veja um horário?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Leve</span>
+          <h3>Fechamento sem pressão</h3>
+          <div class="script">A decisão precisa ser segura para você. Minha sugestão é começarmos pela avaliação para você ter clareza. Posso reservar um horário?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="followup" class="section">
+      <h2>Follow-up</h2>
+      <p class="hint">Follow-up bom não é cobrança. É continuidade com respeito.</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Antes da avaliação</span>
+          <h3>Um dia antes</h3>
+          <div class="script">Oi, [nome]! Tudo bem? Passando para confirmar sua avaliação amanhã às [hora]. Está tudo certo para você?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">No dia</span>
+          <h3>No dia da avaliação</h3>
+          <div class="script">Bom dia, [nome]! Sua avaliação está confirmada para hoje às [hora]. Esperamos você 😊</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Sumiu</span>
+          <h3>Sumiu depois do preço</h3>
+          <div class="script">Oi, [nome]! Passando só para saber se ficou alguma dúvida sobre o investimento ou se esse cuidado não é prioridade para você agora. Pode me falar com tranquilidade 😊</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Pós-avaliação</span>
+          <h3>Sumiu depois da avaliação</h3>
+          <div class="script">Oi, [nome]! Tudo bem?
+Passando para saber se ficou alguma dúvida sobre o plano apresentado na avaliação.
+O ponto principal agora é o investimento, o momento ou alguma insegurança?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Pensar</span>
+          <h3>Disse que ia pensar</h3>
+          <div class="script">Oi, [nome]! Tudo bem? Você conseguiu pensar com calma sobre o tratamento? Ficou alguma dúvida que eu possa te ajudar a esclarecer?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="posvenda" class="section">
+      <h2>Pós-venda</h2>
+      <p class="hint">Acompanhar depois do procedimento aumenta confiança, fidelização e recompra.</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Após procedimento</span>
+          <h3>Primeiro contato</h3>
+          <div class="script">Oi, [nome]! Tudo bem? Passando para saber como você está após seu procedimento. Ficou alguma dúvida ou precisa de alguma orientação?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Alguns dias depois</span>
+          <h3>Acompanhamento</h3>
+          <div class="script">Oi, [nome]! Como você está se sentindo desde o procedimento? Quero garantir que você esteja bem orientada e segura.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Depoimento</span>
+          <h3>Pedido de depoimento</h3>
+          <div class="script">[Nome], ficamos muito felizes em cuidar de você.
+Se você se sentir à vontade, poderia nos enviar em poucas palavras como foi sua experiência? Isso ajuda outras pessoas que também estão inseguras.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rozy" class="section">
+      <h2>Roteiro da Rozy na avaliação</h2>
+      <p class="hint">A avaliação não pode virar só explicação técnica. Precisa ser uma conversa estratégica para transformar interesse em clareza, e clareza em pagamento.</p>
+
+      <div class="grid">
+        <div class="card full">
+          <span class="tag">Fluxo da avaliação</span>
+          <h3>Lógica da Rozy como closer</h3>
+          <div class="flow">
+            <span>Acolher</span>
+            <span>Diagnosticar</span>
+            <span>Mostrar consequência</span>
+            <span>Apresentar caminho</span>
+            <span>Validar desejo</span>
+            <span>Apresentar investimento</span>
+            <span>Conduzir decisão</span>
+            <span>Pagamento</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">1</span>
+          <h3>Acolhimento inicial</h3>
+          <div class="script">Antes de eu te falar qualquer protocolo, quero entender sua história, sua rotina e o que realmente te incomoda. Assim eu consigo te orientar com segurança e não indicar algo genérico.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">2</span>
+          <h3>Diagnóstico da dor</h3>
+          <div class="script">O que mais te incomoda hoje?
+
+Há quanto tempo isso te incomoda?
+
+Isso afeta mais sua autoestima, sua rotina ou sua segurança?
+
+Você já tentou resolver isso antes?
+
+O que você não quer mais continuar sentindo?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">3</span>
+          <h3>Gerar consciência</h3>
+          <div class="script">Então, pelo que você me contou, o principal ponto hoje é [dor]. E isso tem te causado [consequência]. Faz sentido?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">4</span>
+          <h3>Gerar desejo</h3>
+          <div class="script">Se a gente conseguir melhorar isso, o que muda para você?
+
+Qual resultado faria você sentir que valeu a pena?
+
+De 0 a 10, quanto isso é prioridade para você hoje?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">5</span>
+          <h3>Apresentar protocolo</h3>
+          <div class="script">Com base no que eu avaliei e no que você me contou, o caminho que faz mais sentido para você é [protocolo].
+
+Esse protocolo tem como objetivo [benefício], usando [etapas principais].
+
+Não é um tratamento genérico. Ele foi pensado para o seu caso.</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">6</span>
+          <h3>Apresentar investimento</h3>
+          <div class="script">Esse plano inclui [itens principais], acompanhamento e orientação durante o processo. O investimento completo fica em R$ [valor].</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">7</span>
+          <h3>Se a paciente demonstrar dúvida</h3>
+          <div class="script">O que pesa mais para você agora: o investimento, o momento ou alguma insegurança sobre o resultado?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card">
+          <span class="tag">8</span>
+          <h3>Fechamento</h3>
+          <div class="script">Pelo que você me trouxe, eu vejo que faz sentido começarmos. A pergunta é: você quer iniciar agora ou prefere organizar para uma data específica?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+
+          <div class="script">Se eu conseguir organizar uma condição que fique confortável para você, faz sentido começarmos hoje?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card full">
+          <span class="tag">Pagamento</span>
+          <h3>Conduzir para pagamento</h3>
+          <div class="script">Então vamos fazer assim: para garantir seu protocolo, você pode iniciar com R$ [entrada] e o restante fica em [parcelas]. Posso pedir para as meninas prepararem seu pagamento?</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+
+        <div class="card full">
+          <span class="tag">Regra de ouro da Rozy</span>
+          <h3>Não perguntar “você quer fazer?”</h3>
+          <div class="script erro">Evite:
+“Você quer fazer?”
+
+Melhor:
+“Qual a melhor forma para você iniciar: à vista ou parcelado?”</div>
+          <div class="copy-row"><button class="copy-btn">Copiar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Clínica Rozy Alencar • Central Comercial • Clareza, empatia e direção
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll(".section");
+    const searchInput = document.getElementById("searchInput");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const tab = button.dataset.tab;
+
+        buttons.forEach(b => b.classList.remove("active"));
+        sections.forEach(s => s.classList.remove("active"));
+
+        button.classList.add("active");
+        document.getElementById(tab).classList.add("active");
+
+        searchInput.value = "";
+        resetCards();
+      });
+    });
+
+    document.querySelectorAll(".copy-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        const target = button.parentElement.previousElementSibling;
+        const text = target.innerText;
+
+        navigator.clipboard.writeText(text).then(() => {
+          button.innerText = "Copiado!";
+          button.classList.add("copied");
+
+          setTimeout(() => {
+            button.innerText = "Copiar";
+            button.classList.remove("copied");
+          }, 1200);
+        });
+      });
+    });
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.toLowerCase().trim();
+      const activeSection = document.querySelector(".section.active");
+      const cards = activeSection.querySelectorAll(".card");
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(query) ? "" : "none";
+      });
+    });
+
+    function resetCards() {
+      document.querySelectorAll(".card").forEach(card => {
+        card.style.display = "";
+      });
+    }
+  </script>
+</body>
+</html>
